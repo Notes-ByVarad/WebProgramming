@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="addproduct">
+    <button type="submit" name="add" id="add">Add product</button>
+    </form>
+    <table border="2">
+        <tr>
+            <th>Product id</th>
+            <th>Product name</th>
+            <th>Product qty</th>
+            <th>Product price</th>
+            <th>Product mfgdate</th>
+            <th>Product expdate</th>
+            <th>instock</th>
+            <th>action</th>
+        </tr>
+        <%for(var i=0;i<products.length;i++){%>
+            <tr>
+                <td><%=products[i].pid%></td>
+                <td><%=products[i].pname%></td>
+                <td><%=products[i].qty%></td>
+                <td><%=products[i].price%></td>
+                <td><%=products[i].mfgdate%></td>
+                <td><%=products[i].expdate%></td>
+                <td><%=products[i].instock%></td>
+                <td>
+                    <a href="edit/<%=products[i].pid%>">edit</a>/
+                    <a href="delete/<%=products[i].pid%>">delete</a>
+                </td>
+            </tr>
+        <%}%>
+
+    </table>
+</body>
+</html>
